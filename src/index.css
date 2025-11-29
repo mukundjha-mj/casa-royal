@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Casa Royal Design System - Elegant Banquet Theme */
+    --background: 0 0% 96%; /* #F5F5F5 off-white */
+    --foreground: 0 0% 18%; /* #2E2E2E dark gray */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 18%;
+
+    /* Primary - Rich Gold/Copper Accent */
+    --primary: 35 51% 55%; /* #C9934F gold */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Dark Charcoal */
+    --secondary: 0 0% 12%; /* #1F1F1F */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 35 51% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 35 51% 55%;
+
+    --radius: 0px;
+
+    /* Custom Casa Royal tokens */
+    --gold: 35 51% 55%;
+    --gold-light: 35 51% 65%;
+    --gold-dark: 35 51% 45%;
+    --charcoal: 0 0% 12%;
+    --charcoal-light: 0 0% 18%;
+    --cream: 0 0% 96%;
+    --cream-dark: 0 0% 92%;
+
+    /* Typography */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(31, 31, 31, 0.08);
+    --shadow-md: 0 4px 16px rgba(31, 31, 31, 0.12);
+    --shadow-lg: 0 8px 32px rgba(31, 31, 31, 0.16);
+    --shadow-gold: 0 4px 24px rgba(201, 147, 79, 0.3);
+
+    /* Sidebar tokens */
+    --sidebar-background: 0 0% 12%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 35 51% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 18%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 35 51% 55%;
+  }
+
+  .dark {
+    --background: 0 0% 12%;
+    --foreground: 0 0% 96%;
+
+    --card: 0 0% 15%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 0 0% 15%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 35 51% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 12%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 35 51% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 35 51% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* Gold gradient backgrounds */
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-dark)) 100%);
+  }
+
+  .bg-charcoal-gradient {
+    background: linear-gradient(180deg, hsl(var(--charcoal)) 0%, hsl(var(--charcoal-light)) 100%);
+  }
+
+  /* Hero overlay gradient */
+  .hero-overlay {
+    background: linear-gradient(
+      to top,
+      hsla(var(--charcoal), 0.95) 0%,
+      hsla(var(--charcoal), 0.8) 30%,
+      hsla(var(--charcoal), 0.6) 50%,
+      hsla(var(--charcoal), 0.4) 70%,
+      hsla(var(--charcoal), 0.2) 100%
+    );
+  }
+
+  /* Text gradients */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold-light)) 0%, hsl(var(--gold)) 50%, hsl(var(--gold-dark)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Elegant borders */
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  /* Section styling */
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8;
+  }
+
+  /* Sharp card styling */
+  .sharp-card {
+    @apply bg-card border border-border shadow-[var(--shadow-md)] transition-all duration-300;
+  }
+
+  .sharp-card:hover {
+    @apply shadow-[var(--shadow-lg)] border-primary/30;
+  }
+
+  /* Bento grid item */
+  .bento-item {
+    @apply relative overflow-hidden cursor-pointer transition-all duration-500;
+  }
+
+  .bento-item::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/40 to-transparent z-10 transition-opacity duration-300;
+  }
+
+  .bento-item:hover::before {
+    @apply from-secondary/95 via-secondary/60;
+  }
+
+  .bento-item img {
+    @apply w-full h-full object-cover transition-transform duration-700;
+  }
+
+  .bento-item:hover img {
+    @apply scale-110;
+  }
+
+  /* Gold underline effect */
+  .gold-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 60px;
+    height: 3px;
+    background: hsl(var(--gold));
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Stagger delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
